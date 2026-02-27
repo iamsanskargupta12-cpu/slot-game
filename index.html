@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <h1>Lucky Slots</h1>
+      <p class="subtitle">Match symbols across active rows to win.</p>
+
+      <section class="panel stats">
+        <div class="stat-card">
+          <span class="label">Balance</span>
+          <span class="value" id="balance">$0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Last Win</span>
+          <span class="value" id="last-win">$0.00</span>
+        </div>
+      </section>
+
+      <section class="panel setup" id="deposit-panel">
+        <h2>Start Game</h2>
+        <label for="deposit">Deposit Amount</label>
+        <input id="deposit" type="number" min="1" step="0.01" placeholder="Enter amount" />
+        <button id="deposit-btn">Deposit</button>
+      </section>
+
+      <section class="panel controls hidden" id="controls-panel">
+        <div class="control-group">
+          <label for="lines">Lines (1-3)</label>
+          <input id="lines" type="number" min="1" max="3" step="1" value="1" />
+        </div>
+        <div class="control-group">
+          <label for="bet">Bet Per Line</label>
+          <input id="bet" type="number" min="1" step="0.01" value="1" />
+        </div>
+        <button id="spin-btn">Spin</button>
+        <button id="sound-btn" class="secondary">Sound: On</button>
+        <button id="reset-btn" class="secondary">New Game</button>
+      </section>
+
+      <section class="panel reels-panel hidden" id="reels-panel">
+        <h2>Reels</h2>
+        <div id="reels" class="reels"></div>
+      </section>
+
+      <p id="message" class="message">Add a deposit to begin.</p>
+    </main>
+
+    <script src="project.js"></script>
+  </body>
+</html>
